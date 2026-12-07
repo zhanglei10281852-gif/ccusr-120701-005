@@ -1,0 +1,146 @@
+{
+  "matrix": {
+    "order": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ]
+    ],
+    "midi_notes": {
+      "1": [
+        60,
+        62,
+        64,
+        65,
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        77,
+        79
+      ],
+      "2": [
+        65,
+        64,
+        62,
+        60,
+        72,
+        71,
+        69,
+        67,
+        79,
+        77,
+        76,
+        74
+      ]
+    },
+    "min_row_settle_ticks": 2,
+    "tick_us": 250,
+    "key_anchors": [
+      {
+        "local_unwrapped": 65520,
+        "common_us": [
+          920000,
+          920025
+        ]
+      },
+      {
+        "local_unwrapped": 65560,
+        "common_us": [
+          930000,
+          930030
+        ]
+      }
+    ]
+  },
+  "ambiguous_scans": [
+    {
+      "at": 65527,
+      "row": 0,
+      "columns": [
+        0,
+        1
+      ]
+    },
+    {
+      "at": 65531,
+      "row": 1,
+      "columns": [
+        0,
+        1
+      ]
+    },
+    {
+      "at": 65535,
+      "row": 2,
+      "columns": [
+        3
+      ]
+    },
+    {
+      "at": 3,
+      "row": 0,
+      "columns": [
+        0
+      ]
+    },
+    {
+      "at": 7,
+      "row": 1,
+      "columns": [
+        0,
+        1
+      ]
+    },
+    {
+      "at": 11,
+      "row": 2,
+      "columns": [
+        3
+      ]
+    }
+  ],
+  "usb": {
+    "source_alt": 1,
+    "next_alt": 2,
+    "fifo_frames": 192,
+    "min_stable_fifo": 40,
+    "max_stable_fifo": 144,
+    "unwrapped_host_anchors": [
+      {
+        "microframe": 16368,
+        "common_us": [
+          925000,
+          925020
+        ]
+      },
+      {
+        "microframe": 16408,
+        "common_us": [
+          930000,
+          930030
+        ]
+      }
+    ],
+    "roundtrip_limit_output_frames": 48,
+    "lesson_bpm": 120,
+    "metronome_event_origin_us": 900000,
+    "isolate_recovery_guard_output_frames": 96
+  }
+}

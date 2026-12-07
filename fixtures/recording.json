@@ -1,0 +1,167 @@
+{
+  "mic-A": {
+    "rate_nominal": 48000,
+    "format": "pcm16-mono",
+    "boot": 3,
+    "epoch": 12,
+    "take": "punch-18",
+    "sync": [
+      [
+        0,
+        1000,
+        1000.04
+      ],
+      [
+        4796,
+        1100,
+        1100.04
+      ]
+    ],
+    "fixture": "mic-a05"
+  },
+  "line-B": {
+    "rate_nominal": 48000,
+    "format": "pcm16-stereo",
+    "boot": 5,
+    "epoch": 19,
+    "take": "punch-18",
+    "sync": [
+      [
+        0,
+        1000,
+        1000.04
+      ],
+      [
+        4804,
+        1100,
+        1100.04
+      ]
+    ],
+    "fixture": "line-b17"
+  },
+  "output": {
+    "rate_hz": 48000,
+    "loop_native_frames": [
+      0,
+      4800
+    ],
+    "capture_alignment_error_frames": 2,
+    "render_format": "pcm16-stereo",
+    "monitor_deadline_ms": 22,
+    "archive_complete_required": true
+  },
+  "midi": {
+    "tick_hz": 1000,
+    "port": "pad-A",
+    "boot": 11,
+    "anchors": [
+      [
+        65520,
+        1000,
+        1000.2
+      ],
+      [
+        84,
+        1100,
+        1100.2
+      ]
+    ],
+    "tick_modulus": 65536,
+    "clock_pulse_divisor": 24,
+    "tick_grid_ppqn": 96
+  },
+  "teacher_clip_degrees": {
+    "clip": "exercise-replay-A",
+    "start_beats": 0,
+    "end_beats": 2
+  },
+  "overdub": {
+    "take": "new-duet-40",
+    "old_master": "voice-previous-A",
+    "native_output_clock": 48000,
+    "accepted_loop_frames": [
+      960,
+      1920
+    ],
+    "loopback_correlation_window": [
+      8,
+      96
+    ],
+    "phase_error_allowable_frames": 4,
+    "pickup_requires_new_actual_play": true
+  },
+  "loopback": {
+    "stimulus_frame": 1200,
+    "captured_pulse_bounds": [
+      1226,
+      1229
+    ],
+    "output_readback_frame": 1200,
+    "gain_known": [
+      0.8,
+      1.0
+    ]
+  },
+  "actual_sessions": [
+    {
+      "at_ms": 1000,
+      "kind": "begin",
+      "take": "punch-18",
+      "output_generation": 8,
+      "fixture": "mix-a2"
+    },
+    {
+      "at_ms": 1017,
+      "kind": "device-queue-accepted",
+      "take": "punch-18",
+      "first": 480,
+      "n": 480
+    },
+    {
+      "at_ms": 1022,
+      "kind": "old-output-lost",
+      "take": "punch-18",
+      "first": 480,
+      "n": 240,
+      "already_played": true
+    },
+    {
+      "at_ms": 1025,
+      "kind": "codec-restart",
+      "output_generation": 9,
+      "retains_actual_played": true
+    },
+    {
+      "at_ms": 1026,
+      "kind": "capture-missing",
+      "first": 960,
+      "n": 240,
+      "source": "mic-A"
+    },
+    {
+      "at_ms": 1028,
+      "kind": "pupil-requests-repeat",
+      "same_take": "punch-18",
+      "scope": [
+        960,
+        1920
+      ]
+    },
+    {
+      "at_ms": 1044,
+      "kind": "teacher-confirm-old",
+      "take": "voice-previous-A",
+      "receipt": "teacher-copied-8"
+    },
+    {
+      "at_ms": 1050,
+      "kind": "monitor-pickup",
+      "take": "new-duet-40",
+      "scope": [
+        960,
+        1920
+      ],
+      "actually_received_by": "A"
+    }
+  ]
+}

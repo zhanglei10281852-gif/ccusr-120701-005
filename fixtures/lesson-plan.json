@@ -1,0 +1,152 @@
+{
+  "clock": "all times in this schedule are common milliseconds; native calls have independent sample clocks",
+  "teacher_leases": {
+    "A": {
+      "old_take": "voice-previous-A",
+      "actual_received": 90,
+      "minimum": "live-local-monitor",
+      "deadline": 680,
+      "full_take": "duet-A11"
+    },
+    "B": {
+      "old_take": "piano-previous-B",
+      "actual_received": 92,
+      "minimum": "live-local-monitor",
+      "deadline": 690,
+      "full_take": "duet-B11"
+    }
+  },
+  "wordclock_fixture": {
+    "available_ms": [
+      100,
+      700
+    ],
+    "physical_single_cable": true,
+    "warmup_and_measure_ms": {
+      "A": 360,
+      "B": 380
+    },
+    "continuous": true,
+    "transfer_ms": 20
+  },
+  "minimum_local_monitors": {
+    "A": {
+      "at_ms": [
+        110,
+        310
+      ],
+      "take": "voice-local-A",
+      "route": "local",
+      "channels": [
+        "mic"
+      ],
+      "controller": "out-A"
+    },
+    "B": {
+      "at_ms": [
+        120,
+        320
+      ],
+      "take": "piano-local-B",
+      "route": "local",
+      "channels": [
+        "line"
+      ],
+      "controller": "out-B"
+    }
+  },
+  "conditional_measurement_returns": {
+    "choose-A": {
+      "actual_mount_ms": [
+        100,
+        610
+      ],
+      "clock_ready_at_ms": 460,
+      "room": "A",
+      "local_adc_clip": [
+        470,
+        610
+      ],
+      "teacher_actual_receipt_at": 650,
+      "other_monitor_received_at": 320,
+      "actual_anchors": [
+        {
+          "edge": 51,
+          "common_ms": [
+            460,
+            460.04
+          ],
+          "mic_frame": 0,
+          "line_frame": 0,
+          "out_frame": 0
+        },
+        {
+          "edge": 52,
+          "common_ms": [
+            560,
+            560.04
+          ],
+          "mic_frame": 4796,
+          "line_frame": 4800,
+          "out_frame": 4800
+        },
+        {
+          "edge": 53,
+          "common_ms": [
+            610,
+            610.04
+          ],
+          "mic_frame": 7194,
+          "line_frame": 7200,
+          "out_frame": 7200
+        }
+      ]
+    },
+    "choose-B": {
+      "actual_mount_ms": [
+        100,
+        640
+      ],
+      "clock_ready_at_ms": 480,
+      "room": "B",
+      "local_adc_clip": [
+        490,
+        640
+      ],
+      "teacher_actual_receipt_at": 665,
+      "other_monitor_received_at": 310,
+      "actual_anchors": [
+        {
+          "edge": 71,
+          "common_ms": [
+            480,
+            480.04
+          ],
+          "mic_frame": 0,
+          "line_frame": 0,
+          "out_frame": 0
+        },
+        {
+          "edge": 72,
+          "common_ms": [
+            580,
+            580.04
+          ],
+          "mic_frame": 4800,
+          "line_frame": 4804,
+          "out_frame": 4800
+        },
+        {
+          "edge": 73,
+          "common_ms": [
+            640,
+            640.04
+          ],
+          "mic_frame": 7680,
+          "line_frame": 7686,
+          "out_frame": 7680
+        }
+      ]
+    }
+  }
+}

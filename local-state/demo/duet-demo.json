@@ -1,0 +1,80 @@
+{
+  "take": "A-B-duet-demo",
+  "frames": 960,
+  "pcm_sha256": "7e3816b4f0394d055bcc13d7979f1b3432b125ece14331a91d0f238c9da54419",
+  "room": "A-B",
+  "route": "wordclock",
+  "originals": [
+    {
+      "unit": "mic-A",
+      "take": "punch-18",
+      "boot": 3,
+      "epoch": 12,
+      "first_frame": 0,
+      "last_frame": 960,
+      "pcm_sha256": "64fc3d6544d1124ef57b9037dedc5919e7e6ef17828f67f3d7509633084caae3",
+      "format": "1ch/16bit"
+    },
+    {
+      "unit": "line-B",
+      "take": "punch-18",
+      "boot": 5,
+      "epoch": 19,
+      "first_frame": 0,
+      "last_frame": 960,
+      "pcm_sha256": "d3c8392d378c72fd30e7825fd4d898c78dbc9d94339f121fbe0bc74077c61de8",
+      "format": "2ch/16bit"
+    }
+  ],
+  "common_ms": [
+    1000,
+    1019.9833472106578
+  ],
+  "duration_ms": 20,
+  "actual_play_ms": null,
+  "receipts": [],
+  "derived": true,
+  "note": "derived stereo mix; each device original is retained separately",
+  "sources": {
+    "mic": {
+      "file": "fixtures/mic-native.bin",
+      "pcm_sha256": "64fc3d6544d1124ef57b9037dedc5919e7e6ef17828f67f3d7509633084caae3",
+      "missing_frames": [
+        [
+          960,
+          1200
+        ]
+      ]
+    },
+    "line": {
+      "file": "fixtures/line-native.bin",
+      "pcm_sha256": "d3c8392d378c72fd30e7825fd4d898c78dbc9d94339f121fbe0bc74077c61de8",
+      "duplicate_slots": 1
+    }
+  },
+  "clocks": {
+    "mic": {
+      "measured_hz": 47960,
+      "ppm": -833.3333333333334
+    },
+    "line": {
+      "measured_hz": 48040,
+      "ppm": 833.3333333333334
+    }
+  },
+  "dual_proof": {
+    "dual_proven": true,
+    "common_ms": [
+      1000,
+      1019.9833472106578
+    ],
+    "drift": {
+      "mic_frames": 0,
+      "line_frames": 0,
+      "between_devices_frames": -8,
+      "equivalent_ms": 0,
+      "within_tolerance": true
+    },
+    "route": "wordclock"
+  }
+}

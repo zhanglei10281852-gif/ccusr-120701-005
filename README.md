@@ -8,3 +8,32 @@ midi-pad.mjs pad-A 0 盘（或 pad-B）用独立串口模拟，inject 需 boot�
 `node key-matrix.mjs A 0 盘` 或 B 为无二极管 3×4 键床，TCP JSON 行。`contacts` 是模拟台架控制面注入实际闭合的键号 `closed`，课程程序须用 `drive`（row 0–2，null 为关闭）和 `read` 查行列电平。命令带 boot 和本地绝对 tick `at`，驱动稳定需 2 tick，原读头时标回卷到 u16。`wire` 带 revision 及 `witness=keybed-locked` 模拟关驱动时实体线序换接；`keyboard-usb.json` 给对应 MIDI 音号及课程扫描资料。实际列读头能出现串键、同一行先后电平也可不同；模拟台架保留实际读数。
 `node usb-audio.mjs A 0 盘` 或 B，为 USB 根端与虚拟扬声器，TCP JSON 行。`attach` 带 boot、serial 和 ppm（−80、−40、35、70），`detach` 带当前 connection。`alternate` 带 boot、connection、setting（0 停，1 为 44100 Hz，2 为 48000 Hz）和当次 `take`，采用发生于下第二个 8 microframe 边界。`sync` 的 to 为单调硬件 microframe，块长最多 256，原始 SOF 只保低 14 位。`feedback` 回三字节小端 10.14 无符号数，单位 PCM 帧/毫秒；`packet` 带 setting、frames、bytes（base64 PCM16 双声），上限依配置为 46、50 帧，总 FIFO 192 帧。已采用和实耗均见硬件 `status`；消费每 8 microframe 发生，欠载段会实际插静音。只有真实采用后的包可进队列，重接或换挡丢待放缓存，留原已耗字节及记录。
 lesson-desk.mjs A 0 盘（或 B）各自独立 HTTP GET/POST /takes，写入 room、take、lesson、receipt、kind（monitor、archive、return）、tracks、first_frame、last_frame，接收方只记录本机领用与返还事实，不计算采样资格。旧读端 node legacy-wav.mjs fixtures/old-take.wav fixtures/old-take.json 读双声48kHz PCM16 RIFF 与原PCM摘要。新项目可复用已有这些设备端；其他取证来件均为合成资料。
+
+
+## 练习联调与留声工具（新增）
+
+在原设备端之上增加了本地证据层，全部是纯 Node.js、无第三方依赖：
+
+| 入口 | 作用 |
+| --- | --- |
+| `node lesson-run.mjs measure A\|B` | 用 `lesson-plan.json` 里**实际**的接头、采回片段、教师受理时标判断这一间能否交出双轨原件；同时给出另一间只能做本地单源的证明。 |
+| `node lesson-run.mjs plan A\|B` | 只有一套锁钟插头：先定一间，另一间按它真实产生的本地监听事实判为单源，不排“两间都完成”的表。 |
+| `node lesson-run.mjs alignment A\|B` | 从同一批 latch edge 上各设备自己的帧数/时标算出每台的实测速率（例如 A 的 mic 47960 Hz、line 48000 Hz），不沿用早先的校准。 |
+| `node lesson-run.mjs followups A\|B` | 下次哪一间能领双轨原件：逐条列出还缺哪项真实事实（latch、lock-stable、ADC 环、受理、重放）。 |
+| `node lesson-run.mjs live A` | 真开 mic/line 采集盒，advance 后立即 `read` 环，解码并按 CRC、槽号、连续起点重建；输出会话只报告实际耗过的 PCM。 |
+| `node lesson-run.mjs live A demo` | 真开校验器、两台采集盒和一台出声盒：mount→lock-stable→latch-edge→采环→在出声盒上实播并回读实际耗帧→按同一代 latch edge 对齐。 |
+| `node make-demo.mjs demo` | 用 `fixtures/*-native.bin` 原始包 + `recording.json` 各自锚点生成 48kHz 双声道 PCM16 RIFF 和配套摘要（旧教学台可读）。缺片保留为缺口，不补。 |
+| `node make-demo.mjs local` | 只取一台设备的原件生成单源监听，`dual_proven:false`。 |
+| `node make-demo.mjs check <wav> <json>` | 交叉核对文件时长、原始摘要、音符进入帧、实播区间、两个教学端领用范围。 |
+
+`lib/` 下的模块：
+
+- `stream.mjs` — 原始采样包的 CRC/头校验、8/24/32 位重读去重、局部槽号回卷、缺口与孤儿片段；只有从本代原点开始的连续片段才升为声轨。
+- `clock.mjs` — 每台设备按自己的 latch edge 实测采样率；双源只在同一 boot+epoch 的 wordclock 锁定时成立，并保留真实漂移；`planJig` 说明单根线只能完整校验一间；`pickNextDualTake` 只按真实事实选下一间。
+- `midi.mjs` — running status、夹在音符中间的实时字节、16 位 tick 回卷与 boot 边界；延音踏板的释放条件、未知音头不发声、新轮中途进入不回填上一轮。
+- `keybed.mjs` — 稳定驱动后的行列读数；矩形第四角只作 tentative，已确证键与已送音头不撤回，不受影响的行立即参与。
+- `output.mjs` — DMA 排队 / 已实播 / 欠载静音三态；叠录只用实播+外部回采的延迟范围；USB 备用配置按设备帧边界采用、异步反馈分数帧、重连丢未耗缓存。
+- `artifact.mjs`、`wav.mjs` — 双轨示范与单源监听分开交付，原件各留一份，修正只加将来范围、不改已下载的旧声轨。
+- `harness.mjs` — 子进程设备与 JSON 行 RPC 的薄封装。
+
+`npm test` 同时跑原有 7 项设备检查和新增 19 项（含真实设备的采集、重开、校验器、键床、USB、两台受理台联调）。

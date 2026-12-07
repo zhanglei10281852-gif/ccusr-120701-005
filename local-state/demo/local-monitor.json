@@ -1,0 +1,18 @@
+{
+  "take": "voice-local-A",
+  "frames": 960,
+  "pcm_sha256": "ee93b6cb96959393129d1c87b16d2ef58e14bf59f626693b1c97da151a566eab",
+  "room": "A",
+  "route": "local",
+  "dual_proven": false,
+  "original": {
+    "unit": "mic-A",
+    "take": "punch-18",
+    "boot": 3,
+    "epoch": 12,
+    "first_frame": 0,
+    "last_frame": 960,
+    "pcm_sha256": "64fc3d6544d1124ef57b9037dedc5919e7e6ef17828f67f3d7509633084caae3"
+  },
+  "common_ms": null
+}
